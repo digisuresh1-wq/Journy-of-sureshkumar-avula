@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avula Sureshkumar — 8D Life &amp; Family Universe</title>
+<meta name="description" content="Personal portfolio website of Avula Sureshkumar, an AI and mathematics educator from Piduguralla, featuring interactive 3D visuals, generative 8D ambient audio, and family milestones.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--bg:#050811;--card:rgba(15,23,42,.72);--bd:rgba(255,255,255,.14);--tx:#f8fafc;--mu:#94a3b8;--a:#f59e0b;--b:#38bdf8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef2f9;--card:rgba(255,255,255,.78);--bd:rgba(15,23,42,.14);--tx:#0f172a;--mu:#475569}}
+:root[data-theme="light"]{--bg:#eef2f9;--card:rgba(255,255,255,.78);--bd:rgba(15,23,42,.14);--tx:#0f172a;--mu:#475569}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;height:100%}
+body{background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.65;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.rip{position:fixed;width:12px;height:12px;margin:-6px;border-radius:50%;border:2px solid var(--a);pointer-events:none;z-index:300;animation:rp .8s ease-out forwards}
+.rip.s{border-color:var(--b);animation-duration:1.1s}
+@keyframes rp{to{transform:scale(14);opacity:0}}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:400;background:var(--card);border:1px solid var(--a);padding:10px 18px;border-radius:14px;font-size:.85rem;font-weight:600;backdrop-filter:blur(12px);opacity:0;transition:.3s;pointer-events:none}
+#toast.on{opacity:1}
+nav{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:100;max-width:1200px;margin:10px auto;padding:10px 18px;background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.brand{font-family:Cinzel,serif;font-weight:800;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{color:var(--mu);text-decoration:none;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:20px}
+.links a:hover{color:var(--tx);background:var(--bd)}
+.btn{background:linear-gradient(135deg,var(--a),var(--b));color:#050811;font-weight:800;border:0;padding:9px 16px;border-radius:25px;cursor:pointer;font:inherit;font-size:.82rem}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 18px 120px}
+section{margin-top:64px}
+.sh{margin-bottom:22px;border-left:4px solid var(--a);padding-left:14px}
+.tag{text-transform:uppercase;font-size:.72rem;letter-spacing:2px;color:var(--b);font-weight:800}
+.st{font-family:Cinzel,serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:800}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.c{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:22px;padding:24px;box-shadow:0 22px 44px -14px rgba(0,0,0,.5);transition:transform .15s ease-out,border-color .3s,box-shadow .3s;position:relative;overflow:hidden;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.c::after{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--b) 22%,transparent),transparent 70%);pointer-events:none}
+.c:hover{border-color:var(--b)}
+.c h3{font-size:1.15rem;margin-bottom:8px}
+.c p,.c li{color:var(--mu);font-size:.93rem}
+.c ul{padding-left:18px;margin-top:6px}.c li{margin-bottom:6px}.c strong{color:var(--tx)}
+.bd{display:inline-block;padding:3px 12px;border-radius:50px;font-size:.74rem;font-weight:700;margin-bottom:10px;color:var(--b);border:1px solid var(--b);background:color-mix(in srgb,var(--b) 14%,transparent)}
+.bd.a{color:var(--a);border-color:var(--a);background:color-mix(in srgb,var(--a) 14%,transparent)}
+.hero{display:grid;grid-template-columns:1.3fr .9fr;gap:24px;align-items:center;margin-top:20px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}nav{border-radius:22px}}
+.hero h1{font-family:Cinzel,serif;font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:8px 0 12px;background:linear-gradient(135deg,var(--tx) 30%,var(--b) 70%,var(--a));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pill{background:var(--bd);padding:7px 13px;border-radius:14px;font-size:.82rem;font-weight:600}
+.ph{height:240px;border-radius:16px;border:2px dashed var(--bd);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mu);font-size:.85rem;padding:12px;overflow:hidden;cursor:pointer;margin-bottom:12px;transition:border-color .25s}
+.ph:hover{border-color:var(--a)}.ph img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.ed{outline:0;border-radius:8px;padding:4px 6px;min-height:44px}.ed:focus{background:var(--bd)}
+footer{text-align:center;padding:30px;border-top:1px solid var(--bd);color:var(--mu);font-size:.88rem}
+#gear{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:200;width:52px;height:52px;border-radius:50%;font-size:1.4rem;padding:0}
+#pan{position:fixed;left:0;right:0;bottom:0;z-index:250;max-height:78vh;overflow:auto;background:var(--card);backdrop-filter:blur(22px);border-top:1px solid var(--bd);border-radius:24px 24px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.3,1);max-width:640px;margin:0 auto}
+#pan.on{transform:none}
+#pan h4{font-size:.74rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--b);margin:14px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch{border:1px solid var(--bd);background:transparent;color:var(--tx);padding:7px 14px;border-radius:20px;cursor:pointer;font:inherit;font-size:.82rem;font-weight:600}
+.ch.on{background:var(--a);color:#050811;border-color:var(--a)}
+#pan label{display:flex;justify-content:space-between;font-size:.85rem;gap:12px;align-items:center;margin:8px 0}
+#pan input[type=range]{flex:1;accent-color:var(--a)}
+#pan input[type=color]{width:44px;height:32px;border:0;background:none}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="toast"></div>
+<nav>
+  <div class="brand">SURESHKUMAR AVULA • 8D UNIVERSE</div>
+  <div class="links" id="links"></div>
+  <button class="btn" id="snd" type="button">🔇 Start 8D Sound</button>
+</nav>
+<div class="wrap" id="app"></div>
+<footer>Copyright &copy; Sureshkumar Avula — Built with discipline, family &amp; code in Piduguralla, Andhra Pradesh</footer>
+<button class="btn" id="gear" type="button" aria-label="Customize">⚙</button>
+
+<div id="pan">
+  <div class="row" style="justify-content:space-between"><strong style="font-size:1.1rem">Customize your universe</strong><button class="ch" id="x" type="button">Close</button></div>
+  <h4>Background sound</h4>
+  <div class="row" id="moods"></div>
+  <label>Volume <input type="range" id="vol" min="0" max="1" step=".01"></label>
+  <label><span>8D rotation speed</span><input type="range" id="spin" min="0" max=".8" step=".01"></label>
+  <div class="row"><button class="ch" id="d8" type="button"></button><span style="font-size:.78rem;color:var(--mu)">Use headphones for the full 8D effect</span></div>
+  <h4>Theme</h4>
+  <div class="row" id="themes"></div>
+  <label>Accent 1 <input type="color" id="ca"></label>
+  <label>Accent 2 <input type="color" id="cb"></label>
+  <div class="row" id="modes"></div>
+  <h4>Motion</h4>
+  <label>Star density <input type="range" id="parts" min="200" max="3000" step="100"></label>
+  <div class="row"><button class="ch" id="tilt" type="button"></button><button class="ch" id="gyro" type="button">Tilt with phone</button><button class="ch" id="rst" type="button">Reset all</button></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const ls={g(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Could not save (storage full or blocked)')}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)};
+const D={a:'#f59e0b',b:'#38bdf8',vol:.5,mood:'calm',spin:.18,d8:true,parts:1200,tilt:true,mode:'auto',theme:'royal'};
+let cfg=Object.assign({},D,ls.g('cfg',{}));
+const save=()=>ls.s('cfg',cfg);
+const THEMES={royal:['#f59e0b','#38bdf8'],rose:['#fb7185','#c084fc'],emerald:['#34d399','#22d3ee'],violet:['#a78bfa','#f472b6']};
+
+/* ---------- CONTENT ---------- */
+const ph=(id,t)=>`<div class="ph" data-ph="${id}"><span>${t}</span></div>`;
+const ed=(k,t)=>`<p class="ed" contenteditable="true" data-k="${k}">${t}</p>`;
+const S=[
+['education','Academic Foundation','Education Journey',[
+ ['','Schooling &amp; Intermediate','Piduguralla Foundations','<ul><li><strong>Grades 1 – 4:</strong> Vikas Public High School</li><li><strong>Grades 5 – 10:</strong> Vidhyardhi Global School (2010)</li><li><strong>Intermediate:</strong> Vidhyardhi Junior College (2012)</li></ul>'],
+ ['a','Engineering (2012 – 2016)','B.Tech — JNTUK','<p>Eswar College of Engineering, Kesanupalli, Narasaraopet, affiliated with Jawaharlal Nehru Technological University, Kakinada.</p>'],
+ ['','Continuous Learning','AI Certification &amp; Higher Studies','<ul><li><strong>Generative AI Certification:</strong> IIT Patna (2026)</li><li><strong>B.Sc. Computers (MPC, 2025–2028):</strong> Andhra University CDOE through Vidyakendram Degree &amp; PG College, Sattenapalli</li></ul>']]],
+['career','Professional &amp; Entrepreneurial Path','Career &amp; Ventures',[
+ ['','Current Role (2025 – Present)','ABC English Medium High School (CBSE)','<ul><li><strong>AI Faculty:</strong> CBSE Subject Code 417</li><li><strong>Mathematics Educator:</strong> NCERT &amp; IIT Foundation (Grades 6–10)</li><li><strong>IT Coordinator &amp; Lab In-Charge:</strong> Interactive panels, automated Google Forms assessments, Python/VBA progress reports, and web applications (<em>AS AcademiaFlow 360</em>, <em>ABC CBSE School Diary</em>)</li></ul>'],
+ ['a','Corporate IT (2019 – 2024)','Junior Executive to IT Team Lead','<ul><li><strong>Virtusa:</strong> Selenium &amp; Java test automation for Google Pixel Watch and National Australia Bank</li><li><strong>Manvision Technologies:</strong> SQL database maintenance for Truist Bank</li><li><strong>Trigent Software:</strong> Quality assurance for Visa Card platforms</li><li><strong>Bhasyam Educational Institutions (2017–2019):</strong> English faculty and administrative/IT support</li></ul>'],
+ ['','Co-Founder • EdTech','Bright Builders Online Training Center','<p>Co-founded with <strong>Areti Trivankumar</strong> to deliver online coaching and digital test series for competitive government exam aspirants across Palnadu.</p>'],
+ ['a','Founder • Digital Agency','Auracogency Media','<p>Creative digital marketing, 3D promotional animations, web design, and brand promotion for local businesses, fitness centers, and institutions.</p>']]],
+['aims','Vision &amp; Future Roadmap','Goals &amp; Aspirations',[
+ ['a','Civil Services Preparation','APPSC Group 1 &amp; RRB Level 1','<p>Structured multi-year preparation (through 2028–2029) focused on General Studies, administrative aptitude, and RRB Level 1.</p>'],
+ ['','EdTech &amp; AI Innovation','Accessible AI &amp; IoT Learning','<p>Practical AI and IoT workshops—including ESP32-CAM attendance prototypes—and custom software tools for schools in semi-urban communities.</p>'],
+ ['a','Application Development','Flutter &amp; Firebase Solutions','<p>Developing secure Flutter and Firebase applications while scaling Bright Builders into a trusted learning platform for Palnadu youth.</p>']]],
+['fitness','Discipline, Health &amp; Routine','Daily Routine, Cardio &amp; Habits',[
+ ['a','Cardio &amp; Calisthenics','Strength &amp; Outdoor Conditioning','<ul><li><strong>Endurance:</strong> 1–3 km runs and 2–3 km brisk walks</li><li><strong>Calisthenics:</strong> pull-up variations, dips, dead hangs, hanging leg raises, 20–60 push-ups, 15 kg weighted squats, V-crunches, mountain climbers, and planks</li><li><strong>Gym split:</strong> chest, shoulders, biceps, triceps, back, legs, and forearms</li></ul>'],
+ ['','Clean Nutrition','1,650 – 2,000 kcal High-Protein Diet','<ul><li><strong>Zero refined sugar:</strong> natural jaggery in ragi java and coffee</li><li><strong>Mornings:</strong> ragi java with soaked chia, flax, watermelon, pumpkin, and sunflower seeds</li><li><strong>Protein staples:</strong> sprouts, eggs, soya chunks, peanut laddus, and seasonal fruit</li></ul>'],
+ ['a','Training Snapshot','Consistency Over Intensity',ph('fit','🏃‍♂️💪 Tap to add a workout or outdoor cardio photo')]]],
+['mindset','Personality &amp; Passions','Interests &amp; Character',[
+ ['','Technical &amp; Creative Interests','Automation, AI Media &amp; Cinema','<ul><li><strong>Software &amp; automation:</strong> Python (pandas, openpyxl, PyMuPDF, selenium), Google Apps Script, Excel VBA, Firebase, and interactive web design</li><li><strong>Visual storytelling:</strong> AI portrait concepts, 3D logo animations, and promotional edits</li><li><strong>Cinema &amp; music:</strong> Telugu and Tamil cinema alongside classical and melodic soundtracks</li></ul>'],
+ ['a','Character','Values &amp; Work Ethic',ed('nat','Tap to write about your core values, discipline, and leadership philosophy…')]]],
+['wife','Love &amp; Partnership','Swathi &amp; Me',[
+ ['a','Life Partner','Avula Swathi',ed('wife1','Tap to write about your partnership and shared milestones with Swathi…')]]],
+['family','Roots &amp; Legacy','Children &amp; Family',[
+ ['a','Our Children','Children Photo &amp; Notes',ph('kids_photo','👶👧 Tap to add a photo of your children')+ed('kids','Tap to write about your son and daughter and their milestones…')],
+ ['','Family &amp; Elders','Family Photo &amp; Parents',ph('family_photo','👨‍👩‍👧‍👦 Tap to add a family photo with parents &amp; loved ones')+ed('par','Tap to write about your parents, family bond, and roots in Piduguralla…')]]]
+];
+$('#links').innerHTML=S.map(s=>`<a href="#${s[0]}">${s[2]}</a>`).join('');
+$('#app').innerHTML=`<section class="hero" style="margin-top:20px"><div class="c rv"><span class="bd a">Piduguralla, Palnadu District, Andhra Pradesh</span><h1>Avula Sureshkumar</h1><p>AI &amp; Mathematics Educator • Former IT Team Lead • EdTech Builder • Calisthenics Practitioner • Devoted Husband, Father &amp; Son.</p><div class="pills"><div class="pill">🎂 27 July 1994</div><div class="pill">💻 GitHub: digisuresh1-wq</div><div class="pill">🎓 Generative AI — IIT Patna</div></div><p>Based in Piduguralla, I combine enterprise engineering experience with classroom teaching, structured fitness, and continuous learning.</p></div><div class="c rv">${ph('hero','📸 Tap to set your profile photo')}<p style="text-align:center;color:var(--b)">“Grounded in values, driven by technology and steady effort.”</p></div></section>`+
+S.map(s=>`<section id="${s[0]}"><div class="sh rv"><div class="tag">${s[1]}</div><h2 class="st">${s[2]}</h2></div><div class="g">${s[3].map(c=>`<div class="c rv"><span class="bd ${c[0]}">${c[1]}</span><h3>${c[2]}</h3>${c[3]}</div>`).join('')}</div></section>`).join('');
+
+/* saved text + photos */
+document.querySelectorAll('.ed').forEach(e=>{const v=ls.g('t_'+e.dataset.k,null);if(v)e.innerHTML=v;e.addEventListener('input',()=>ls.s('t_'+e.dataset.k,e.innerHTML))});
+const inp=document.createElement('input');inp.type='file';inp.accept='image/*';let curPh;
+document.querySelectorAll('[data-ph]').forEach(b=>{const v=ls.g('p_'+b.dataset.ph,null);if(v)b.innerHTML=`<img src="${v}" alt="Uploaded photo">`;b.addEventListener('click',ev=>{ev.stopPropagation();curPh=b;inp.click()})});
+inp.onchange=()=>{const f=inp.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const r=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.82);curPh.innerHTML=`<img src="${d}" alt="Uploaded photo">`;ls.s('p_'+curPh.dataset.ph,d);URL.revokeObjectURL(u);toast('Photo saved on this device')};im.src=u;inp.value=''};
+
+/* reveal + tilt */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.c');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');if(cfg.tilt){c.style.setProperty('--ry',(x-.5)*12+'deg');c.style.setProperty('--rx',(.5-y)*12+'deg')}});
+document.addEventListener('pointerup',()=>{document.querySelectorAll('.c').forEach(c=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})});
+document.addEventListener('pointerleave',e=>{if(e.target.classList&&e.target.classList.contains('c')){e.target.style.setProperty('--rx','0deg');e.target.style.setProperty('--ry','0deg')}},true);
+
+/* ---------- 8D AUDIO ---------- */
+const MOODS={calm:{n:'🌙 Calm',ch:[110,130.8,164.8,196],sc:[220,261.6,293.7,329.6,392,440,523.3,659.3]},cosmic:{n:'🌌 Cosmic',ch:[73.4,110,146.8,220],sc:[293.7,329.6,370,440,493.9,587.3,740,880]},rain:{n:'🌧 Rain',ch:[65.4,98,130.8,164.8],sc:[261.6,293.7,329.6,392,440,523.3],rain:1}};
+let AC,master,bus,pan,live=[],bells,on=false,ang=0;
+function ir(){const n=AC.sampleRate*2.5,b=AC.createBuffer(2,n,AC.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5)}return b}
+function init(){AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;master.connect(AC.destination);
+ pan=AC.createPanner();pan.panningModel='HRTF';pan.distanceModel='inverse';pan.refDistance=1;pan.connect(master);
+ bus=AC.createGain();bus.connect(pan);const cv=AC.createConvolver();cv.buffer=ir();const w=AC.createGain();w.gain.value=.45;bus.connect(cv);cv.connect(w);w.connect(master)}
+function stopMood(){live.forEach(n=>{try{n.g.gain.setTargetAtTime(0,AC.currentTime,.8);n.s.forEach(s=>s.stop(AC.currentTime+3))}catch(e){}});live=[];clearInterval(bells)}
+function startMood(){stopMood();const m=MOODS[cfg.mood],t=AC.currentTime;
+ m.ch.forEach((f,i)=>{const g=AC.createGain(),lp=AC.createBiquadFilter(),lf=AC.createOscillator(),lg=AC.createGain();lp.type='lowpass';lp.frequency.value=700;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+4);lf.frequency.value=.07+i*.03;lg.gain.value=.03;lf.connect(lg);lg.connect(g.gain);
+  const ss=[lf];[-6,6].forEach(dt=>{const o=AC.createOscillator();o.type=i%2?'triangle':'sine';o.frequency.value=f;o.detune.value=dt;o.connect(lp);o.start();ss.push(o)});lp.connect(g);g.connect(bus);lf.start();live.push({g,s:ss})});
+ if(m.rain){const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource();s.buffer=b;s.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=.5;const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+3);s.connect(f);f.connect(g);g.connect(bus);s.start();live.push({g,s:[s]})}
+ bells=setInterval(()=>pluck(m.sc[Math.random()*m.sc.length|0],(Math.random()*2-1)*.8,.07,true),2600+Math.random()*1500)}
+function pluck(f,p,v,viaBus){if(!AC||!on)return;const t=AC.currentTime,o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),sp=AC.createStereoPanner();o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);sp.pan.value=p;o.connect(g);o2.connect(g);g.connect(sp);sp.connect(viaBus?bus:master);o.start(t);o2.start(t);o.stop(t+2.3);o2.stop(t+2.3)}
+async function toggle(){if(!AC)init();await AC.resume();on=!on;if(on){startMood();master.gain.setTargetAtTime(cfg.vol,AC.currentTime,.5)}else{master.gain.setTargetAtTime(0,AC.currentTime,.3);stopMood()}
+ $('#snd').textContent=on?'🔊 8D Sound On':'🔇 Start 8D Sound'}
+$('#snd').onclick=toggle;
+
+/* ---------- 3D BACKGROUND ---------- */
+let R,SC,CAM,GRP,PTS,PM,shapes=[],rings=[],imp=0,mx=0,my=0,gx=0,gy=0,useGyro=false;
+try{R=new THREE.WebGLRenderer({canvas:$('#bg'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));SC=new THREE.Scene();CAM=new THREE.PerspectiveCamera(60,1,.1,100);CAM.position.z=9;GRP=new THREE.Group();SC.add(GRP);
+ PM=new THREE.PointsMaterial({size:.06,color:cfg.a,transparent:true,opacity:.85});
+ [[1.6,-4,1],[1,5,-2],[2.2,0,-8]].forEach((s,i)=>{const m=new THREE.Mesh(new THREE.IcosahedronGeometry(s[0],i),new THREE.MeshBasicMaterial({color:i%2?cfg.a:cfg.b,wireframe:true,transparent:true,opacity:.35}));m.position.set(s[1],i-1,s[2]);GRP.add(m);shapes.push(m)});
+ const rs=()=>{R.setSize(innerWidth,innerHeight);CAM.aspect=innerWidth/innerHeight;CAM.updateProjectionMatrix()};rs();addEventListener('resize',rs)}catch(e){R=null}
+function build(){if(!R)return;if(PTS){GRP.remove(PTS);PTS.geometry.dispose()}const n=cfg.parts,a=new Float32Array(n*3);for(let i=0;i<n;i++){const r=5+Math.random()*12,t=Math.random()*6.283,p=Math.acos(2*Math.random()-1);a[i*3]=r*Math.sin(p)*Math.cos(t);a[i*3+1]=r*Math.sin(p)*Math.sin(t);a[i*3+2]=r*Math.cos(p)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));PTS=new THREE.Points(g,PM);GRP.add(PTS)}
+function burst(x,y){if(!R)return;const m=new THREE.Mesh(new THREE.RingGeometry(.1,.14,48),new THREE.MeshBasicMaterial({color:Math.random()<.5?cfg.a:cfg.b,transparent:true,opacity:.9,side:2}));const v=new THREE.Vector3((x/innerWidth)*2-1,-(y/innerHeight)*2+1,.5).unproject(CAM).sub(CAM.position).normalize();m.position.copy(CAM.position).add(v.multiplyScalar(9));SC.add(m);rings.push(m);imp+=.03}
+let last=0;
+function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.1);last=t;
+ if(R){GRP.rotation.y+=.0005+imp;GRP.rotation.x+=.0002;imp*=.95;CAM.position.x+=((useGyro?gx:mx)*1.5-CAM.position.x)*.04;CAM.position.y+=((useGyro?gy:-my)*1-CAM.position.y)*.04;CAM.lookAt(0,0,0);shapes.forEach((s,i)=>{s.rotation.x+=.003*(i+1);s.rotation.y+=.004});
+  for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.scale.multiplyScalar(1.06);r.material.opacity-=.02;if(r.material.opacity<=0){SC.remove(r);r.geometry.dispose();r.material.dispose();rings.splice(i,1)}}R.render(SC,CAM)}
+ if(AC&&on&&cfg.d8){ang+=cfg.spin*dt*6.283;const x=Math.sin(ang)*4,z=Math.cos(ang)*4-1;if(pan.positionX){pan.positionX.value=x;pan.positionY.value=0;pan.positionZ.value=z}else pan.setPosition(x,0,z)}}
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
+
+/* touch / click animations */
+const PENT=[261.6,293.7,329.6,392,440,523.3,587.3,659.3,784];
+addEventListener('pointerdown',e=>{if(e.target.closest('#pan,#gear,nav'))return;
+ for(let i=0;i<2;i++){const r=document.createElement('div');r.className='rip'+(i?' s':'');r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';r.style.animationDelay=i*.12+'s';document.body.appendChild(r);setTimeout(()=>r.remove(),1300)}
+ burst(e.clientX,e.clientY);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
+ pluck(PENT[(e.clientX/innerWidth*PENT.length)|0],e.clientX/innerWidth*2-1,.12,false)});
+
+/* ---------- CUSTOMIZE ---------- */
+function apply(){const r=document.documentElement.style;r.setProperty('--a',cfg.a);r.setProperty('--b',cfg.b);
+ if(cfg.mode==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=cfg.mode;
+ if(R){PM.color.set(cfg.a);shapes.forEach((s,i)=>s.material.color.set(i%2?cfg.a:cfg.b));R.setClearColor(0,0)}
+ if(master&&on)master.gain.setTargetAtTime(cfg.vol,AC.currentTime,.1);
+ $('#vol').value=cfg.vol;$('#spin').value=cfg.spin;$('#parts').value=cfg.parts;$('#ca').value=cfg.a;$('#cb').value=cfg.b;
+ $('#d8').textContent=cfg.d8?'8D rotation: ON':'8D rotation: OFF';$('#d8').classList.toggle('on',cfg.d8);
+ $('#tilt').textContent=cfg.tilt?'Card tilt: ON':'Card tilt: OFF';$('#tilt').classList.toggle('on',cfg.tilt);
+ document.querySelectorAll('#moods .ch').forEach(b=>b.classList.toggle('on',b.dataset.v===cfg.mood));
+ document.querySelectorAll('#themes .ch').forEach(b=>b.classList.toggle('on',b.dataset.v===cfg.theme));
+ document.querySelectorAll('#modes .ch').forEach(b=>b.classList.toggle('on',b.dataset.v===cfg.mode))}
+$('#moods').innerHTML=Object.keys(MOODS).map(k=>`<button class="ch" type="button" data-v="${k}">${MOODS[k].n}</button>`).join('');
+$('#themes').innerHTML=Object.keys(THEMES).map(k=>`<button class="ch" type="button" data-v="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('');
+$('#modes').innerHTML=['auto','dark','light'].map(k=>`<button class="ch" type="button" data-v="${k}">${k[0].toUpperCase()+k.slice(1)} mode</button>`).join('');
+$('#moods').onclick=e=>{const v=e.target.dataset.v;if(!v)return;cfg.mood=v;save();apply();if(on)startMood()};
+$('#themes').onclick=e=>{const v=e.target.dataset.v;if(!v)return;cfg.theme=v;[cfg.a,cfg.b]=THEMES[v];save();apply()};
+$('#modes').onclick=e=>{const v=e.target.dataset.v;if(!v)return;cfg.mode=v;save();apply()};
+$('#ca').oninput=e=>{cfg.a=e.target.value;cfg.theme='';save();apply()};
+$('#cb').oninput=e=>{cfg.b=e.target.value;cfg.theme='';save();apply()};
+$('#vol').oninput=e=>{cfg.vol=+e.target.value;save();apply()};
+$('#spin').oninput=e=>{cfg.spin=+e.target.value;save()};
+$('#parts').onchange=e=>{cfg.parts=+e.target.value;save();build()};
+$('#d8').onclick=()=>{cfg.d8=!cfg.d8;if(!cfg.d8&&pan&&pan.positionX){pan.positionX.value=0;pan.positionZ.value=-1}save();apply()};
+$('#tilt').onclick=()=>{cfg.tilt=!cfg.tilt;save();apply()};
+$('#rst').onclick=()=>{cfg=Object.assign({},D);save();apply();build();if(on)startMood();toast('Customizations reset')};
+$('#gyro').onclick=async()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){if(await DeviceOrientationEvent.requestPermission()!=='granted')return toast('Motion permission denied')}
+ addEventListener('deviceorientation',e=>{gx=Math.max(-1,Math.min(1,(e.gamma||0)/30));gy=Math.max(-1,Math.min(1,((e.beta||45)-45)/30))});useGyro=true;toast('Tilt your phone to look around')}catch(_){toast('Motion sensors unavailable')}};
+$('#gear').onclick=()=>$('#pan').classList.toggle('on');
+$('#x').onclick=()=>$('#pan').classList.remove('on');
+apply();build();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
